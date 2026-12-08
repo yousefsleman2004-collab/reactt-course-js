@@ -1,4 +1,6 @@
-export const getDirectorLine = movie => `Director:${movie.director}`;
+//1
+export const getDirectorLine = movie =>
+  `Director:${typeof movie.director === 'string' ? movie.director : movie.director?.name}`;
 
 export const getShortMovies = movies =>
   movies.filter(movie => {
@@ -8,7 +10,7 @@ export const getShortMovies = movies =>
 export const findByTitle = (movies, title) =>
   movies.filter(movie => movie.title === title);
 
-export const getOscarsLine = movie => `Oscars:${movie.awards?.oscars?? 0}`;
+export const getOscarsLine = movie => `Oscars:${movie.awards.oscars}`;
 
 export const sortByYear = movies => movies.sort((a, b) => a.year - b.year);
 
