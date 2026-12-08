@@ -30,8 +30,10 @@ export const markAsWatched = (movies, id) =>
 
 
 
-export const renameActor = (movie, index, newName) => {
-  const copy = { ...movie };
-  copy.cast[index].name = newName;
-  return copy;
-};
+//7
+export const renameActor = (movie, index, newName) => ({
+  ...movie,
+  cast: movie.cast.map((actor, i) =>
+    i === index ? { ...actor, name: newName } : actor
+  ),
+});
