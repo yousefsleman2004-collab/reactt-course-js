@@ -22,11 +22,13 @@ export const sortByYear = movies =>
 
 
 
-export const markAsWatched = (movies, id) => {
-  const movie = movies.find(movie => movie.id === id);
-  movie.watched = true;
-  return movies;
-};
+//6
+export const markAsWatched = (movies, id) =>
+  movies.map(movie =>
+    movie.id === id ? { ...movie, watched: true } : movie
+  );
+
+
 
 export const renameActor = (movie, index, newName) => {
   const copy = { ...movie };
